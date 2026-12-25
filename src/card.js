@@ -26,7 +26,7 @@ import {
   summary,
 } from './logic.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const DESIGN_W = 1280;
 const DESIGN_H = 1024;
 const MAP_W = 860;
@@ -54,9 +54,9 @@ const esc = (s) => String(s === null || s === undefined ? '' : s).replace(/[&<>"
 const STYLE = `
 :host{display:block;position:relative;overflow:hidden;box-sizing:border-box;font-family:Inter,Roboto,system-ui,sans-serif;background:var(--bg);
   --bg:#F2F4F6;--card:#FFFFFF;--inner:#EEF1F4;--line:#D9DFE5;--text:#16202A;--muted:#55626E;--border:#B5C0CA;
-  --accent:#F2B544;--good:#1E9E7A;--warn:#C98A00;--bad:#D64545;--zone:#3D8FE6;--shadow:0 1px 4px rgba(0,0,0,.14)}
+  --accent:#F2B544;--good:#1E9E7A;--warn:#C98A00;--bad:#D64545;--zone:#7A8794;--shadow:0 1px 4px rgba(0,0,0,.14)}
 :host([data-theme="dark"]){--bg:#0F1418;--card:#182028;--inner:#1F2933;--line:#26313B;--text:#E8EEF2;--muted:#9AA8B4;--border:#33414D;
-  --good:#5FD4B1;--warn:#F2B544;--bad:#FF6B6B;--zone:#6CB6FF;--shadow:0 1px 5px rgba(0,0,0,.5)}
+  --good:#5FD4B1;--warn:#F2B544;--bad:#FF6B6B;--zone:#9AA6B2;--shadow:0 1px 5px rgba(0,0,0,.5)}
 *{box-sizing:border-box;margin:0}
 .stage{position:absolute;left:0;top:0;width:${DESIGN_W}px;height:${DESIGN_H}px;transform-origin:0 0;padding:16px;display:grid;gap:12px;
   grid-template-columns:${MAP_W}px minmax(0,1fr);grid-template-rows:96px ${MAP_H}px minmax(0,1fr);background:var(--bg);color:var(--text);font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}
@@ -89,11 +89,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .tiles img{position:absolute;display:block;max-width:none;filter:saturate(.55) brightness(1.03)}
 :host([data-theme="dark"]) .tiles img{filter:var(--dark-filter,invert(1) hue-rotate(180deg) saturate(.35) brightness(.82) contrast(.9))}
 .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ov .zone{fill:color-mix(in srgb,var(--zone) 13%,transparent);stroke:var(--zone);stroke-width:2;stroke-dasharray:6 5}
+.ov .zone{fill:color-mix(in srgb,var(--zone) 6%,transparent);stroke:var(--zone);stroke-width:1.2;stroke-dasharray:3 5;stroke-opacity:.55}
 .ov .acc{stroke:none;opacity:.14}
 .ov .trk{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.zl{position:absolute;display:flex;align-items:center;gap:5px;background:var(--card);border-radius:8px;padding:4px 9px 4px 6px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow);pointer-events:none;color:var(--text)}
-.zl svg.i{width:17px;height:17px;color:var(--zone);stroke-width:2.1}
+.zl{position:absolute;display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--card) 72%,transparent);border-radius:6px;padding:2px 7px 2px 5px;font-size:11.5px;font-weight:600;white-space:nowrap;pointer-events:none;color:var(--muted,var(--text));opacity:.9}
+.zl svg.i{width:13px;height:13px;color:var(--zone);stroke-width:2}
 .pins{position:absolute;inset:0;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-26px);display:flex;flex-direction:column;align-items:center;pointer-events:auto}
 .pin .row{display:flex;gap:4px}
@@ -459,7 +459,7 @@ class HaLiveCard extends HTMLElement {
     }
     const evs = d.events.some((e) => e.t >= this._dayStart(this._now()).getTime());
     const br = (this._config.bridges || []).length && (this._config.show_bridges === 'always' || d.persons.some((p) => p.known && !p.atHome && !p.homeOnly && (p.dir === 'towards' || p.transit)));
-    return fitView(pts, MAP_W, MAP_H, { pad: { t: evs ? 170 : 90, r: 80, b: br ? 210 : 80, l: 80 }, maxZoom: Number(this._config.max_zoom) || 16 }) || { lat: 50.73, lon: 7.1, zoom: 12 };
+    return fitView(pts, MAP_W, MAP_H, { pad: { t: evs ? 170 : 90, r: 80, b: br ? 210 : 80, l: 80 }, maxZoom: Number(this._config.max_zoom) || 16 }) || { lat: 51.0, lon: 10.0, zoom: 12 };
   }
 
   _renderMap(now, d) {
@@ -575,11 +575,11 @@ class HaLiveCard extends HTMLElement {
       const cur = s ? parseFloat(s.state) : NaN;
       const st = bridgeState(cur, this._brHist[b.sensor]);
       const name = b.name || (b.zone && states[b.zone] && states[b.zone].attributes.friendly_name) || b.sensor;
-      const key = String(b.match || name).toLowerCase().split(/[-\s]/)[0];
+      const key = String(b.match || name).toLowerCase().split(/[-\s]+/).filter((w) => w && !/^br(ü|ue)cke$/.test(w))[0] || String(name).toLowerCase().trim();
       const who = moving.filter((p) => (p.zone && p.zone.id === b.zone) || (p.eta && p.eta.route && p.eta.route.toLowerCase().includes(key))).map((p) => p.name);
       return `<div class="brr"><span><b>${esc(String(name).trim())}</b>${who.length ? `<span class="who">${esc(who.join(', '))} ${who.length > 1 ? 'fahren' : 'fährt'} hier</span>` : ''}</span><span class="pill ${st.level}">${esc(st.text)}</span></div>`;
     }).join('');
-    return `<div class="br"><h3>${ic('bridge')}Rheinbrücken</h3>${img ? `<img alt="" src="${esc(img.image)}${img.image.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 60000)}" onerror="this.style.display='none'">` : ''}${rows}</div>`;
+    return `<div class="br"><h3>${ic('bridge')}${esc(this._config.bridges_title || 'Brücken')}</h3>${img ? `<img alt="" src="${esc(img.image)}${img.image.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 60000)}" onerror="this.style.display='none'">` : ''}${rows}</div>`;
   }
 
   _detailHtml(now, d) {
@@ -734,7 +734,7 @@ if (!customElements.get('ha-live-card')) {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: 'ha-live-card',
-    name: 'Wer ist wo',
+    name: 'ha-live-card',
     description: 'Familien-Livekarte: alle auf einer Landkarte, wo jemand ist, wann er zu Hause ist, wer am schnellsten abholen kann.',
   });
   console.info(`%c ha-live-card ${VERSION} `, 'background:#4F7FD9;color:#fff;border-radius:3px');

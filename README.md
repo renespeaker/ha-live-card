@@ -16,8 +16,8 @@ Gleiches Aussehen wie die anderen Wall-Panel-Karten, hell und dunkel, siehe [doc
 
 - **Kopf:** das Wichtigste in einem Satz, zum Beispiel „Tom kommt in 9 Minuten nach Hause“, „Anna ist gerade bei KiTa angekommen“ oder „Alle sind zu Hause“.
 - **Landkarte (OpenStreetMap):** jede Person als runder Punkt in ihrer Farbe (oder mit ihrem Bild aus Home Assistant), mit kleinem Pfeil in Fahrtrichtung. Wer unterwegs ist, zieht eine **Spur der letzten Stunde** hinter sich her. Deine Zonen erscheinen als gestrichelte Kreise mit Namen. Der Ausschnitt stellt sich von selbst so ein, dass alle zu sehen sind. Mit dem Finger verschieben und mit + / − zoomen geht auch; nach zwei Minuten oder mit „Alle“ springt die Karte zurück.
-- **Zuletzt** (oben rechts auf der Karte): die letzten Ankünfte und Abfahrten von heute, zum Beispiel „16:52 Anna ist bei City Beuel angekommen“.
-- **Rheinbrücken** (unten links, nur wenn jemand auf dem Heimweg ist): Lage auf Kennedy-, Konrad-Adenauer- und Friedrich-Ebert-Brücke aus deinen Waze-Strecken (frei, zäh, Stau gegenüber den letzten 24 Stunden), dazu das Standbild der Kennedybrücke und wer gerade über welche Brücke fährt.
+- **Zuletzt** (oben rechts auf der Karte): die letzten Ankünfte und Abfahrten von heute, zum Beispiel „16:52 Anna ist bei Innenstadt angekommen“.
+- **Brücken** (unten links, nur wenn jemand auf dem Heimweg ist): Lage auf deinen Brücken oder Engstellen aus deinen Waze-Strecken (frei, zäh, Stau gegenüber den letzten 24 Stunden), dazu optional ein Webcam-Standbild und wer gerade wo drüber fährt. Überschrift per `bridges_title` änderbar.
 - **Rechts eine Kachel pro Person:** Ort oder Zone, seit wann, Entfernung von zu Hause, auf dem Heimweg „kommt in 9 Min.“, der nächste Termin von heute aus dem Kalender, Akku (rot unter 20 %) und ob der Standort vom iPhone oder iPad kommt.
 - **Antippen einer Person** (Kachel oder Punkt): die Karte zoomt auf sie, links stehen Entfernung, Heimweg, Akku, Termin und der ganze Tag als Liste. Schließt sich nach 90 Sekunden von selbst.
 - **Heute** (unten): wer von 6 bis 22 Uhr wann wo war, unterwegs schraffiert.
@@ -72,13 +72,14 @@ persons:
 | `title` | Wer ist wo | Titel im Kopf |
 | `theme` | light | `light`, `dark` oder `auto` (folgt Home Assistant) |
 | `zones` | alle | Nur diese Zonen zeigen |
-| `hide_zones` | – | Diese Zonen ausblenden. Alarmzonen (Name mit „Alarm“) und Zonen über `max_zone_radius` (1500 m, z. B. City Bonn, Köln) sind schon aus |
+| `hide_zones` | – | Diese Zonen ausblenden. Alarmzonen (Name mit „Alarm“) und Zonen über `max_zone_radius` (1500 m, z. B. ganze Städte) sind schon aus |
 | `zone_names` | – | Andere Namen für Zonen, z. B. `zone.bnlw: Büro` |
 | `transit_zones` | – | Zonen, in denen man nur durchfährt (Brücken): zählen als „unterwegs“, nicht als Ankunft |
 | `always_show` | – | Zonen, die immer im Ausschnitt liegen sollen |
 | `pickup` | – | Orte für „Wer holt ab“: `name`, `zone`, `child`, `from_home` (Waze-Sensor ab Zuhause), `drivers` |
 | `bridges` | – | Brücken: `name`, `zone`, `sensor` (eine Waze-Strecke, die darüber führt), optional `image` |
 | `show_bridges` | auto | `always`, sonst nur wenn jemand auf dem Heimweg ist |
+| `bridges_title` | Brücken | Überschrift des Brücken-Felds |
 | `events` | 3 | Wie viele Ankünfte/Abfahrten oben rechts stehen |
 | `track_minutes` | 60 | Länge der Spur |
 | `day_start` / `day_end` | 6 / 22 | Zeitraum der Leiste „Heute“ |

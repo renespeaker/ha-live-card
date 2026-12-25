@@ -6,7 +6,7 @@ import { makeHass, NOW, CONFIG } from './fixture.mjs';
 const hass = makeHass();
 
 test('Luftlinie', () => {
-  const d = distKm({ lat: 50.7362, lon: 7.1392 }, { lat: 50.7232, lon: 7.1028 });
+  const d = distKm({ lat: 51, lon: 10 }, { lat: 50.987, lon: 9.9636 });
   assert.ok(d > 2.8 && d < 3.0, String(d));
 });
 
@@ -14,14 +14,14 @@ test('Zonen: Alarmzonen und sehr große Zonen fallen weg, Home heißt Zuhause', 
   const z = readZones(hass, {});
   const ids = z.map((x) => x.id);
   assert.ok(!ids.includes('zone.alarmzone300'));
-  assert.ok(!ids.includes('zone.city_bonn') && !ids.includes('zone.koln_flughafen'));
+  assert.ok(!ids.includes('zone.region') && !ids.includes('zone.flughafen'));
   assert.equal(z.find((x) => x.id === 'zone.home').name, 'Zuhause');
-  assert.equal(z.find((x) => x.id === 'zone.kennedybrucke').name, 'Kennedybrücke');
+  assert.equal(z.find((x) => x.id === 'zone.bruecke_mitte').name, 'Brücke Mitte');
   assert.ok(!readZones(hass, { hide_zones: ['zone.buero'] }).some((x) => x.id === 'zone.buero'));
 });
 
 test('Ausschnitt passt alle Punkte ins Feld', () => {
-  const pts = [{ lat: 50.7362, lon: 7.1392 }, { lat: 50.7232, lon: 7.1028 }, { lat: 50.7381, lon: 7.1085 }];
+  const pts = [{ lat: 51, lon: 10 }, { lat: 50.987, lon: 9.9636 }, { lat: 51.0019, lon: 9.9693 }];
   const v = fitView(pts, 860, 672, { pad: { t: 170, r: 80, b: 210, l: 80 } });
   for (const p of pts) {
     const s = toScreen(p, v, 860, 672);
@@ -33,11 +33,11 @@ test('Personen lesen: unterwegs mit Heimweg, nur-zu-Hause-iPad, unbekannt', () =
   const zones = readZones(hass, CONFIG);
   const home = zones.find((z) => z.id === 'zone.home');
   const [tom, anna, mia, leo] = CONFIG.persons.map(toPersonCfg).map((c) => readPerson(hass, c, zones, home, NOW));
-  assert.equal(tom.place, 'Kennedybrücke');
+  assert.equal(tom.place, 'Brücke Mitte');
   assert.equal(tom.eta.min, 9.3);
   assert.equal(tom.battery, 64);
   assert.equal(tom.event.title, 'Tennis');
-  assert.equal(anna.place, 'City Beuel');
+  assert.equal(anna.place, 'Innenstadt');
   assert.ok(anna.km > 1.1 && anna.km < 1.5, String(anna.km));
   assert.equal(mia.known, false);
   assert.equal(mia.pos, null);
@@ -52,22 +52,22 @@ test('Tagesabschnitte und Ereignisse', () => {
     const pts = historyPoints(h['person.anna']);
     const d0 = new Date(NOW); d0.setHours(0, 0, 0, 0);
     const segs = timeline(pts, { start: d0.getTime(), end: NOW.getTime(), zones });
-    assert.deepEqual(segs.map((s) => s.label), ['Zuhause', 'unterwegs', 'KiTa', 'unterwegs', 'Zuhause', 'unterwegs', 'City Beuel']);
+    assert.deepEqual(segs.map((s) => s.label), ['Zuhause', 'unterwegs', 'KiTa', 'unterwegs', 'Zuhause', 'unterwegs', 'Innenstadt']);
     const ev = eventsFrom('Anna', segs, '#000');
     assert.equal(ev.length, 6);
-    assert.deepEqual(ev[ev.length - 1], { t: new Date('2026-12-18T16:52:00+01:00').getTime(), name: 'Anna', color: '#000', type: 'arrive', place: 'City Beuel' });
+    assert.deepEqual(ev[ev.length - 1], { t: new Date('2026-12-18T16:52:00+01:00').getTime(), name: 'Anna', color: '#000', type: 'arrive', place: 'Innenstadt' });
     const away = timeline(pts, { start: d0.getTime(), end: NOW.getTime(), zones, homeOnly: true });
     assert.equal(away[1].label, 'nicht zu Hause');
   });
 });
 
 test('Richtung zu Hause', () => {
-  const home = { lat: 50.7362, lon: 7.1392 };
+  const home = { lat: 51, lon: 10 };
   const t = NOW.getTime();
-  const pts = [{ t: t - 12 * 60000, pos: { lat: 50.727, lon: 7.1032 } }];
-  assert.equal(direction(pts, { lat: 50.7381, lon: 7.1085 }, home, t), 'towards');
-  assert.equal(direction(pts, { lat: 50.715, lon: 7.095 }, home, t), 'away');
-  assert.equal(direction([], { lat: 50.7381, lon: 7.1085 }, home, t), null);
+  const pts = [{ t: t - 12 * 60000, pos: { lat: 50.9908, lon: 9.964 } }];
+  assert.equal(direction(pts, { lat: 51.0019, lon: 9.9693 }, home, t), 'towards');
+  assert.equal(direction(pts, { lat: 50.9788, lon: 9.9558 }, home, t), 'away');
+  assert.equal(direction([], { lat: 51.0019, lon: 9.9693 }, home, t), null);
 });
 
 test('Wer holt ab: schneller Fahrer zuerst, ab Zuhause mit Waze-Zeit', () => {
@@ -100,6 +100,6 @@ test('Brücken, Termine, Kleinkram', () => {
   assert.equal(bridgeState(18, [1, 2]).level, 'none');
   assert.equal(nextEvent({ attributes: { message: 'X', start_time: '2026-12-18 16:00:00', end_time: '2026-12-18 17:00:00' } }, NOW), null);
   assert.equal(nextEvent({ attributes: { message: 'X', start_time: '2026-12-18 17:00:00', end_time: '2026-12-18 18:00:00' } }, NOW).running, true);
-  assert.equal(shortAddress('Kennedybrücke 1\n53225 Bonn\nDeutschland'), 'Kennedybrücke 1, Bonn');
+  assert.equal(shortAddress('Hauptstraße 1\n12345 Musterstadt\nDeutschland'), 'Hauptstraße 1, Musterstadt');
   assert.equal(guessMinutes(0.1), 2);
 });

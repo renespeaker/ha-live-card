@@ -3,27 +3,27 @@ export const NOW = new Date('2026-12-18T17:20:00+01:00');
 const T = (hm, day = 0) => new Date(`2026-12-${18 + day}T${hm}:00+01:00`).toISOString();
 
 export const ZONES = [
-  ['zone.home', 'Home', 50.7362, 7.1392, 40],
-  ['zone.alarmzone300', 'AlarmZone300', 50.7362, 7.1392, 300],
-  ['zone.kita', 'KiTa', 50.7318, 7.1452, 70],
-  ['zone.grundschule', 'Grundschule', 50.7446, 7.1238, 60],
-  ['zone.buero', 'Büro', 50.7232, 7.1028, 130],
-  ['zone.sportplatz', 'Sportplatz', 50.7300, 7.1300, 150],
-  ['zone.city_bonn', 'City Bonn', 50.7321, 7.0759, 2289],
-  ['zone.city_beuel', 'City Beuel', 50.738411, 7.120857, 564],
-  ['zone.konrad_adenauer_brucke', 'Konrad-Adenauer-Brücke', 50.717806, 7.143409, 263],
-  ['zone.kennedybrucke', ' Kennedybrücke', 50.738234, 7.110085, 221],
-  ['zone.friedrich_ebert_brucke', ' Friedrich-Ebert-Brücke', 50.756523, 7.099485, 185],
-  ['zone.bonn_hbf', 'Bonn HBF', 50.731851, 7.097104, 161],
-  ['zone.koln_flughafen', 'Köln Flughafen', 50.867511, 7.135277, 2589],
+  ['zone.home', 'Home', 51, 10, 40],
+  ['zone.alarmzone300', 'AlarmZone300', 51, 10, 300],
+  ['zone.kita', 'KiTa', 50.9956, 10.006, 70],
+  ['zone.grundschule', 'Grundschule', 51.0084, 9.9846, 60],
+  ['zone.buero', 'Büro', 50.987, 9.9636, 130],
+  ['zone.sportplatz', 'Sportplatz', 50.9938, 9.9908, 150],
+  ['zone.region', 'Region', 50.9959, 9.9367, 2289],
+  ['zone.innenstadt', 'Innenstadt', 51.002211, 9.981657, 564],
+  ['zone.bruecke_sued', 'Brücke Süd', 50.981606, 10.004209, 263],
+  ['zone.bruecke_mitte', ' Brücke Mitte', 51.002034, 9.970885, 221],
+  ['zone.bruecke_nord', ' Brücke Nord', 51.020323, 9.960285, 185],
+  ['zone.bahnhof', 'Bahnhof', 50.995651, 9.957904, 161],
+  ['zone.flughafen', 'Flughafen', 51.131, 9.996, 2589],
 ];
-const H = [50.7362, 7.1392];
+const H = [51, 10];
 
 // Verlauf je Entität: [Zeit, Zustand, lat, lon]
 const HIST = {
-  'person.tom': [['00:00', 'home', ...H], ['07:30', 'not_home', 50.7375, 7.1300], ['07:38', ' Kennedybrücke', 50.7382, 7.1100], ['07:40', 'not_home', 50.7330, 7.1050], ['07:50', 'Büro', 50.7232, 7.1028],
-    ['16:58', 'not_home', 50.7240, 7.1030], ['17:02', 'not_home', 50.7270, 7.1032], ['17:06', 'not_home', 50.7300, 7.1040], ['17:10', 'not_home', 50.7330, 7.1050], ['17:13', 'not_home', 50.7352, 7.1056], ['17:15', 'not_home', 50.7368, 7.1060], ['17:18', ' Kennedybrücke', 50.7381, 7.1085]],
-  'person.anna': [['00:00', 'home', ...H], ['07:40', 'not_home', 50.7345, 7.1420], ['07:48', 'KiTa', 50.7318, 7.1452], ['08:02', 'not_home', 50.7340, 7.1420], ['08:12', 'home', ...H], ['16:40', 'not_home', 50.7372, 7.1330], ['16:46', 'not_home', 50.7385, 7.1270], ['16:52', 'City Beuel', 50.7392, 7.1225]],
+  'person.tom': [['00:00', 'home', ...H], ['07:30', 'not_home', 51.0013, 9.9908], ['07:38', ' Brücke Mitte', 51.002, 9.9708], ['07:40', 'not_home', 50.9968, 9.9658], ['07:50', 'Büro', 50.987, 9.9636],
+    ['16:58', 'not_home', 50.9878, 9.9638], ['17:02', 'not_home', 50.9908, 9.964], ['17:06', 'not_home', 50.9938, 9.9648], ['17:10', 'not_home', 50.9968, 9.9658], ['17:13', 'not_home', 50.999, 9.9664], ['17:15', 'not_home', 51.0006, 9.9668], ['17:18', ' Brücke Mitte', 51.0019, 9.9693]],
+  'person.anna': [['00:00', 'home', ...H], ['07:40', 'not_home', 50.9983, 10.0028], ['07:48', 'KiTa', 50.9956, 10.006], ['08:02', 'not_home', 50.9978, 10.0028], ['08:12', 'home', ...H], ['16:40', 'not_home', 51.001, 9.9938], ['16:46', 'not_home', 51.0023, 9.9878], ['16:52', 'Innenstadt', 51.003, 9.9833]],
   'person.mia': [['00:00', 'home', ...H], ['07:20', 'unknown', null, null]],
   'person.leo': [['00:00', 'home', ...H]],
 };
@@ -41,8 +41,8 @@ export function makeHass({ dark = false } = {}) {
   states['person.leo'].last_changed = states['person.leo'].last_updated = T('18:10', -1);
   put('device_tracker.ipad_mia', 'unavailable', { friendly_name: 'iPad von Mia' }, T('07:20'));
   put('device_tracker.ipad_leo', 'home', { friendly_name: 'iPad von Leo', latitude: H[0], longitude: H[1], gps_accuracy: 35, source_type: 'gps' }, T('18:10', -1));
-  put('sensor.waze_heimweg_tom', 9.3, { friendly_name: 'Waze Heimweg Tom', unit_of_measurement: 'min', distance: 3.2, route: 'Kennedybrücke; Königswinterer Str.' });
-  put('sensor.waze_heimweg_anna', 5.1, { friendly_name: 'Waze Heimweg Anna', unit_of_measurement: 'min', distance: 1.9, route: 'Siegburger Str.' });
+  put('sensor.waze_heimweg_tom', 9.3, { friendly_name: 'Waze Heimweg Tom', unit_of_measurement: 'min', distance: 3.2, route: 'Brücke Mitte; Hauptstraße' });
+  put('sensor.waze_heimweg_anna', 5.1, { friendly_name: 'Waze Heimweg Anna', unit_of_measurement: 'min', distance: 1.9, route: 'Ringstraße' });
   put('sensor.iphone_tom_battery_level', 64, { unit_of_measurement: '%' });
   put('sensor.iphone_anna_battery_level', 18, { unit_of_measurement: '%' });
   put('calendar.tom', 'off', { message: 'Tennis', start_time: '2026-12-18 19:30:00', end_time: '2026-12-18 21:00:00', all_day: false });
@@ -51,11 +51,11 @@ export function makeHass({ dark = false } = {}) {
   put('calendar.leo', 'off', { message: 'Kinderturnen', start_time: '2026-12-18 16:00:00', end_time: '2026-12-18 17:00:00', all_day: false });
   put('sensor.waze_home_schule', 8.05, { unit_of_measurement: 'min', distance: 3.0 });
   put('sensor.waze_home_kita', 9.2, { unit_of_measurement: 'min', distance: 4.4 });
-  put('sensor.waze_home_bonn_hbf', 17.5, { unit_of_measurement: 'min', route: 'Kennedybrücke' });
-  put('sensor.waze_home_buero', 10.45, { unit_of_measurement: 'min', route: 'Konrad-Adenauer-Brücke' });
-  put('sensor.waze_home_kreuz_bonn_nord', 13.85, { unit_of_measurement: 'min', route: 'A565' });
+  put('sensor.waze_home_bahnhof', 17.5, { unit_of_measurement: 'min', route: 'Brücke Mitte' });
+  put('sensor.waze_home_buero', 10.45, { unit_of_measurement: 'min', route: 'Brücke Süd' });
+  put('sensor.waze_home_autobahn_nord', 13.85, { unit_of_measurement: 'min', route: 'A7' });
 
-  const BR = { 'sensor.waze_home_bonn_hbf': 13, 'sensor.waze_home_buero': 10, 'sensor.waze_home_kreuz_bonn_nord': 8 };
+  const BR = { 'sensor.waze_home_bahnhof': 13, 'sensor.waze_home_buero': 10, 'sensor.waze_home_autobahn_nord': 8 };
   const hist = {};
   for (const [id, list] of Object.entries(HIST)) {
     hist[id] = list.map(([t, s, lat, lon]) => ({ state: s, attributes: lat === null ? {} : { latitude: lat, longitude: lon, gps_accuracy: 15 }, last_changed: T(t), last_updated: T(t) }));
@@ -85,15 +85,15 @@ export const CONFIG = {
     { person: 'person.mia', tracker: 'device_tracker.ipad_mia', home_only: true, calendar: 'calendar.mia' },
     { person: 'person.leo', tracker: 'device_tracker.ipad_leo', home_only: true, calendar: 'calendar.leo' },
   ],
-  transit_zones: ['zone.kennedybrucke', 'zone.konrad_adenauer_brucke', 'zone.friedrich_ebert_brucke'],
+  transit_zones: ['zone.bruecke_mitte', 'zone.bruecke_sued', 'zone.bruecke_nord'],
   hide_zones: ['zone.sportplatz'],
   pickup: [
     { name: 'Grundschule', zone: 'zone.grundschule', child: 'person.mia', from_home: 'sensor.waze_home_schule', drivers: ['person.tom', 'person.anna'] },
     { name: 'KiTa', zone: 'zone.kita', child: 'person.leo', from_home: 'sensor.waze_home_kita', drivers: ['person.tom', 'person.anna'] },
   ],
   bridges: [
-    { name: 'Kennedybrücke', zone: 'zone.kennedybrucke', sensor: 'sensor.waze_home_bonn_hbf' },
-    { name: 'Konrad-Adenauer-Brücke', zone: 'zone.konrad_adenauer_brucke', sensor: 'sensor.waze_home_buero' },
-    { name: 'Friedrich-Ebert-Brücke', zone: 'zone.friedrich_ebert_brucke', sensor: 'sensor.waze_home_kreuz_bonn_nord' },
+    { name: 'Brücke Mitte', zone: 'zone.bruecke_mitte', sensor: 'sensor.waze_home_bahnhof' },
+    { name: 'Brücke Süd', zone: 'zone.bruecke_sued', sensor: 'sensor.waze_home_buero' },
+    { name: 'Brücke Nord', zone: 'zone.bruecke_nord', sensor: 'sensor.waze_home_autobahn_nord' },
   ],
 };

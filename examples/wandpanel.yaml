@@ -42,13 +42,13 @@ cards:
         from_home: sensor.waze_home_kita
         drivers: [person.tom, person.anna]
     bridges:
-      - name: Kennedybrücke
-        zone: zone.kennedybrucke
-        sensor: sensor.waze_home_bonn_hbf
-        image: https://cdn.livespotting.com/vpu/t811tdat/77cg6wgw.jpg   # Standbild, lädt jede Minute neu
-      - name: Konrad-Adenauer-Brücke
-        zone: zone.konrad_adenauer_brucke
+      - name: Brücke Mitte
+        zone: zone.bruecke_mitte
+        sensor: sensor.waze_home_bahnhof
+        image: https://example.com/webcam/bruecke.jpg   # Standbild (optional), lädt jede Minute neu
+      - name: Brücke Süd
+        zone: zone.bruecke_sued
         sensor: sensor.waze_home_buero
-      - name: Friedrich-Ebert-Brücke
-        zone: zone.friedrich_ebert_brucke
-        sensor: sensor.waze_home_kreuz_bonn_nord
+      - name: Brücke Nord
+        zone: zone.bruecke_nord
+        sensor: sensor.waze_home_autobahn_nord

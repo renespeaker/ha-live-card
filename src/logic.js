@@ -221,7 +221,7 @@ export function readPerson(hass, cfg, zones, homeZone, now) {
   };
 }
 
-/** „Kennedybrücke, 53225 Bonn, Deutschland“ → „Kennedybrücke, Bonn“ */
+/** „Hauptstraße 1, 12345 Musterstadt, Deutschland“ → „Hauptstraße 1, Musterstadt“ */
 export function shortAddress(s) {
   const parts = String(s).split(/\n|,/).map((x) => x.trim()).filter(Boolean);
   if (!parts.length) return 'unterwegs';
