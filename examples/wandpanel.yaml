@@ -1,0 +1,54 @@
+# Eigene Ansicht „Wer ist wo“ fürs Wall Panel (1280 × 1024)
+type: panel
+title: Wer ist wo
+path: wer-ist-wo
+icon: mdi:map-marker-account
+cards:
+  - type: custom:ha-live-card
+    theme: auto
+    persons:
+      - person: person.tom
+        name: Tom
+        tracker: device_tracker.iphone_tom      # das iPhone, das gerade meldet (siehe README)
+        battery: sensor.iphone_tom_battery_level
+        waze: sensor.waze_heimweg_tom                     # neu anlegen, siehe README „Heimweg mit Waze“
+        calendar: calendar.tom
+      - person: person.anna
+        name: Anna
+        battery: sensor.iphone_anna_battery_level
+        waze: sensor.waze_heimweg_anna
+        calendar: calendar.anna
+      - person: person.mia
+        tracker: device_tracker.ipad_mia
+        home_only: true                                    # iPad: nur „zu Hause“ oder „nicht zu Hause“
+        calendar: calendar.mia
+      - person: person.leo
+        tracker: device_tracker.ipad_leo
+        home_only: true
+        calendar: calendar.leo
+    # Brücken zählen als „unterwegs“, nicht als Aufenthalt
+    transit_zones: [zone.kennedybrucke, zone.konrad_adenauer_brucke, zone.friedrich_ebert_brucke]
+    # Alarmzonen und Zonen über 1,5 km Radius blendet die Karte von selbst aus
+    hide_zones: [zone.sportplatz]
+    pickup:
+      - name: Grundschule
+        zone: zone.grundschule
+        child: person.mia
+        from_home: sensor.waze_home_schule
+        drivers: [person.tom, person.anna]
+      - name: KiTa
+        zone: zone.kita
+        child: person.leo
+        from_home: sensor.waze_home_kita
+        drivers: [person.tom, person.anna]
+    bridges:
+      - name: Brücke Mitte
+        zone: zone.bruecke_mitte
+        sensor: sensor.waze_home_bahnhof
+        image: https://example.com/webcam/bruecke.jpg   # Standbild (optional), lädt jede Minute neu
+      - name: Brücke Süd
+        zone: zone.bruecke_sued
+        sensor: sensor.waze_home_buero
+      - name: Brücke Nord
+        zone: zone.bruecke_nord
+        sensor: sensor.waze_home_autobahn_nord
