@@ -146,7 +146,8 @@ function nearestZone(pos, zones) {
 
 // ---------- Personen ----------
 
-const COLORS = ['#4F7FD9', '#C9785F', '#4E9C7E', '#B48A2C', '#8A6FC9', '#C2577E'];
+// Wie die Personen in ha-cal-card und ha-weekend-card, kein Blau (steht nur für Regen)
+const COLORS = ['#8A8FD6', '#B5915E', '#6FA38C', '#C98572', '#A58CC0', '#C2789A'];
 
 const toPersonCfg = (x, i) => {
   const e = typeof x === 'string' ? { person: x } : { ...x, person: x.person || x.entity };
@@ -404,7 +405,7 @@ function summary(persons, events, now) {
 }
 
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const DESIGN_W = 1280;
 const DESIGN_H = 1024;
 const MAP_W = 860;
@@ -1115,7 +1116,7 @@ if (!customElements.get('ha-live-card')) {
     name: 'ha-live-card',
     description: 'Familien-Livekarte: alle auf einer Landkarte, wo jemand ist, wann er zu Hause ist, wer am schnellsten abholen kann.',
   });
-  console.info(`%c ha-live-card ${VERSION} `, 'background:#4F7FD9;color:#fff;border-radius:3px');
+  console.info(`%c ha-live-card ${VERSION} `, 'background:#8A8FD6;color:#fff;border-radius:3px');
 }
 
 })();

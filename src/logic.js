@@ -144,7 +144,8 @@ export function nearestZone(pos, zones) {
 
 // ---------- Personen ----------
 
-const COLORS = ['#4F7FD9', '#C9785F', '#4E9C7E', '#B48A2C', '#8A6FC9', '#C2577E'];
+// Wie die Personen in ha-cal-card und ha-weekend-card, kein Blau (steht nur für Regen)
+const COLORS = ['#8A8FD6', '#B5915E', '#6FA38C', '#C98572', '#A58CC0', '#C2789A'];
 
 export const toPersonCfg = (x, i) => {
   const e = typeof x === 'string' ? { person: x } : { ...x, person: x.person || x.entity };

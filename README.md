@@ -55,7 +55,7 @@ persons:
 |---|---|---|
 | `person` | ja | Die Person aus Home Assistant (Einstellungen → Personen) |
 | `name` | nein | Anzeigename, sonst der erste Name aus Home Assistant |
-| `color` | nein | Farbe, sonst Blau, Rot, Grün, Gold, … |
+| `color` | nein | Farbe, sonst der Reihe nach Violett, Braun, Grün, Terrakotta, … wie in `ha-cal-card` |
 | `tracker` | nein | Ein bestimmtes Gerät statt der Person nehmen. Sinnvoll, wenn der Person mehrere alte Tracker zugeordnet sind, die sich gegenseitig überholen |
 | `home_only` | nein | `true` für Geräte, die meist zu Hause bleiben (iPads der Kinder): nur „Zuhause“ oder „nicht zu Hause“, kein Punkt unterwegs |
 | `battery` | nein | Akku-Sensor in Prozent |
