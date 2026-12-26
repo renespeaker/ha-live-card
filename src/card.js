@@ -26,7 +26,7 @@ import {
   summary,
 } from './logic.js';
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const DESIGN_W = 1280;
 const DESIGN_H = 1024;
 const MAP_W = 860;
@@ -737,5 +737,5 @@ if (!customElements.get('ha-live-card')) {
     name: 'ha-live-card',
     description: 'Familien-Livekarte: alle auf einer Landkarte, wo jemand ist, wann er zu Hause ist, wer am schnellsten abholen kann.',
   });
-  console.info(`%c ha-live-card ${VERSION} `, 'background:#4F7FD9;color:#fff;border-radius:3px');
+  console.info(`%c ha-live-card ${VERSION} `, 'background:#8A8FD6;color:#fff;border-radius:3px');
 }
