@@ -398,6 +398,6 @@ export function summary(persons, events, now) {
   if (home === persons.length && persons.length) return 'Alle sind zu Hause';
   if (home === 0) return 'Niemand ist zu Hause';
   const away = persons.filter((p) => !p.atHome && p.known);
-  if (away.length === 1) return `Alle zu Hause außer ${away[0].name}`;
+  if (away.length === 1 && home === persons.length - 1) return `Alle zu Hause außer ${away[0].name}`;
   return `${home} von ${persons.length} zu Hause`;
 }

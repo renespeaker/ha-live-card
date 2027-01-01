@@ -103,3 +103,9 @@ test('Brücken, Termine, Kleinkram', () => {
   assert.equal(shortAddress('Hauptstraße 1\n12345 Musterstadt\nDeutschland'), 'Hauptstraße 1, Musterstadt');
   assert.equal(guessMinutes(0.1), 2);
 });
+
+test('Kopfzeile: Unbekannte zählen nicht als zu Hause', () => {
+  const P = (name, atHome, known = true) => ({ name, atHome, known });
+  assert.equal(summary([P('Tom', false), P('Anna', true), P('Mia', false, false), P('Leo', false, false)], [], 0), '1 von 4 zu Hause');
+  assert.equal(summary([P('Tom', false), P('Anna', true), P('Mia', true), P('Leo', true)], [], 0), 'Alle zu Hause außer Tom');
+});
