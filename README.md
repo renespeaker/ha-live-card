@@ -80,6 +80,7 @@ persons:
 | `bridges` | – | Brücken: `name`, `zone`, `sensor` (eine Waze-Strecke, die darüber führt), optional `image` |
 | `show_bridges` | auto | `always`, sonst nur wenn jemand auf dem Heimweg ist |
 | `bridges_title` | Brücken | Überschrift des Brücken-Felds |
+| `bridges_image` | shown | `hidden`: Webcam-Bild anfangs aus. Antippen von „Bild an/aus“ im Brücken-Feld schaltet es um, der Browser merkt sich die Wahl |
 | `events` | 3 | Wie viele Ankünfte/Abfahrten oben rechts stehen |
 | `track_minutes` | 60 | Länge der Spur |
 | `day_start` / `day_end` | 6 / 22 | Zeitraum der Leiste „Heute“ |

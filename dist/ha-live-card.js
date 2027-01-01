@@ -400,12 +400,12 @@ function summary(persons, events, now) {
   if (home === persons.length && persons.length) return 'Alle sind zu Hause';
   if (home === 0) return 'Niemand ist zu Hause';
   const away = persons.filter((p) => !p.atHome && p.known);
-  if (away.length === 1) return `Alle zu Hause außer ${away[0].name}`;
+  if (away.length === 1 && home === persons.length - 1) return `Alle zu Hause außer ${away[0].name}`;
   return `${home} von ${persons.length} zu Hause`;
 }
 
 
-const VERSION = '0.1.3';
+const VERSION = '0.1.4';
 const DESIGN_W = 1280;
 const DESIGN_H = 1024;
 const MAP_W = 860;
@@ -504,6 +504,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .ev.new{font-weight:600}
 .br{position:absolute;left:14px;bottom:14px;width:318px;background:var(--card);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;z-index:3}
 .br img{display:block;width:100%;height:120px;object-fit:cover;border-radius:7px;margin:8px 0 4px;background:var(--inner)}
+.br h3{cursor:pointer}
+.br h3 .cam{margin-left:auto;font-size:11px;letter-spacing:.5px;color:var(--muted);background:var(--inner);border-radius:6px;padding:3px 8px;text-transform:none;font-weight:600;pointer-events:auto}
 .brr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:32px}
 .brr+.brr{border-top:1px solid var(--line)}
 .brr b{font-size:14px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -959,7 +961,9 @@ class HaLiveCard extends HTMLElement {
       const who = moving.filter((p) => (p.zone && p.zone.id === b.zone) || (p.eta && p.eta.route && p.eta.route.toLowerCase().includes(key))).map((p) => p.name);
       return `<div class="brr"><span><b>${esc(String(name).trim())}</b>${who.length ? `<span class="who">${esc(who.join(', '))} ${who.length > 1 ? 'fahren' : 'fährt'} hier</span>` : ''}</span><span class="pill ${st.level}">${esc(st.text)}</span></div>`;
     }).join('');
-    return `<div class="br"><h3>${ic('bridge')}${esc(this._config.bridges_title || 'Brücken')}</h3>${img ? `<img alt="" src="${esc(img.image)}${img.image.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 60000)}" onerror="this.style.display='none'">` : ''}${rows}</div>`;
+    const camOn = img && this._camOn();
+    const tog = img ? `<span class="r cam" data-a="cam">${camOn ? 'Bild aus' : 'Bild an'}</span>` : '';
+    return `<div class="br"><h3${img ? ' data-a="cam"' : ''}>${ic('bridge')}${esc(this._config.bridges_title || 'Brücken')}${tog}</h3>${camOn ? `<img alt="" src="${esc(img.image)}${img.image.includes('?') ? '&' : '?'}t=${Math.floor(Date.now() / 60000)}" onerror="this.style.display='none'">` : ''}${rows}</div>`;
   }
 
   _detailHtml(now, d) {
@@ -1069,11 +1073,25 @@ class HaLiveCard extends HTMLElement {
     } else if (a === 'all') {
       this._detail = null;
       this._manual = null;
+    } else if (a === 'cam') {
+      const on = !this._camOn();
+      this._cam = on;
+      try { localStorage.setItem('ha-live-card-cam', on ? '1' : '0'); } catch (e) { /* egal */ }
     } else if ((a === 'zin' || a === 'zout') && v) {
       this._manual = { ...v, zoom: Math.max(3, Math.min(18, Math.round(v.zoom) + (a === 'zin' ? 1 : -1))) };
       this._manualAt = Date.now();
     }
     this._queue();
+  }
+
+  /** Webcam-Bild im Brücken-Feld an? Merkt sich die Wahl im Browser. */
+  _camOn() {
+    if (this._cam === undefined) {
+      let v = null;
+      try { v = localStorage.getItem('ha-live-card-cam'); } catch (e) { /* egal */ }
+      this._cam = v === null ? this._config.bridges_image !== 'hidden' : v === '1';
+    }
+    return this._cam;
   }
 
   /** Karte mit dem Finger verschieben. */
