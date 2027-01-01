@@ -26,11 +26,12 @@ import {
   summary,
 } from './logic.js';
 
-const VERSION = '0.1.2';
+const VERSION = '0.1.3';
 const DESIGN_W = 1280;
 const DESIGN_H = 1024;
 const MAP_W = 860;
 const MAP_H = 672;
+// OpenStreetMap verlangt den Referer (Nutzungsregeln), Home Assistant verbietet ihn: deshalb referrerpolicy am Bild.
 const OSM = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 const P = {
@@ -471,7 +472,7 @@ class HaLiveCard extends HTMLElement {
       this._tileKey = key;
       const tpl = c.tiles || OSM;
       this._el.tiles.innerHTML = tilesFor(view, MAP_W, MAP_H)
-        .map((t) => `<img alt="" draggable="false" src="${esc(tileUrl(tpl, t))}" style="left:${t.left.toFixed(1)}px;top:${t.top.toFixed(1)}px;width:${(t.size + 0.5).toFixed(1)}px;height:${(t.size + 0.5).toFixed(1)}px">`)
+        .map((t) => `<img alt="" referrerpolicy="strict-origin-when-cross-origin" draggable="false" src="${esc(tileUrl(tpl, t))}" style="left:${t.left.toFixed(1)}px;top:${t.top.toFixed(1)}px;width:${(t.size + 0.5).toFixed(1)}px;height:${(t.size + 0.5).toFixed(1)}px">`)
         .join('');
     }
     const mpp = metersPerPx(view);
